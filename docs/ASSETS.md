@@ -1,4 +1,4 @@
-# Asset inventory: eleven looped films, each used once, no pictures
+# Asset inventory: eighteen looped films, each used once, no pictures
 
 Raw drops and masters are in `assets-original/videos/` (latest drop: `2026-11-29-drop/`). Served copies (1920x1080, 30fps, short GOP, ~6-14 MB) live in `public/media/<group>/`.
 
@@ -15,6 +15,8 @@ Raw drops and masters are in `assets-original/videos/` (latest drop: `2026-11-29
 | Series 03 **Rare** (glasses): `Woman Glasses/`. Home: not for everyone. `/work/rare`: the rest | `glasses-not-for-everyone` (Subject_06) | Not for everyone | **no** (pulsing prohibition ring) |
 | | `glasses-black-label` (Subject_04) | Black label | **blade** (slash across travel) |
 | | `glasses-no-equal` (Subject_05) | No equal | **mirror** (brackets spread with speed) |
+
+The home page also includes seven newly uploaded films in `public/media/Process/`: `gallery`, `portrait-study`, `brand-direction`, `material-study`, `architecture`, `architectural-study`, and `light-and-stone`. They are the original uploaded files, shown together under “Ideas in motion”.
 
 Everywhere else: the common KLN globe cursor (`Common Cursor/`). Removed by the owner from public/media (masters kept): kln-origin/throne/standout/halo, ridge/terrace/project reels, signal, icon, film_A/B/C. `Projects/` is an empty folder.
 

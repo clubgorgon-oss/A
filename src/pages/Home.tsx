@@ -5,6 +5,7 @@ import { BracketLabel, BracketLink } from '../components/BracketLink'
 import { ButtonArrow, ButtonLink } from '../components/Button'
 import { GlassCard } from '../components/GlassCard'
 import { MaskLines } from '../components/MaskLines'
+import { ProcessFilms } from '../components/ProcessFilms'
 import { Reel } from '../components/Reel'
 import { Reveal } from '../components/Reveal'
 import { ScrollWords } from '../components/ScrollWords'
@@ -20,6 +21,7 @@ export function Home() {
       <Intro />
       <Services />
       <Work />
+      <ProcessFilms />
       <Portfolio />
       <Closing />
       <CallToAction />

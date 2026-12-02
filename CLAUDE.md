@@ -22,8 +22,7 @@ statistics, testimonials or credentials. Never publish to production without app
   and cards share the page grid: 20px / 40px (md) / 64px (xl) — use `container-page` or `md:px-10 xl:pl-16`, never a vw clamp.
 - **Copy:** British spelling throughout (recognisable, colour, visualisation, specialising). No placeholder-looking figures
   (e.g. a big "3" next to "From vision to market"): every number must have a matching label.
-- **Visuals = the owner's eleven looped films only (map in docs/ASSETS.md), each used ONCE, NO images** (`public/media/<group>/*.mp4`; raw drops and masters in
-  `assets-original/videos/`). Structure (owner, 2026-11-29): **three series of three films**, named Monolith (jacket), Unseen (hat), Rare (glasses)
+- **Visuals = the owner's eleven original looped films plus seven newly uploaded films (map in docs/ASSETS.md), each used ONCE, NO images** (`public/media/<group>/*.mp4`). The seven new films appear together on the home page alongside the original films. Structure (owner, 2026-11-29): **three series of three films**, named Monolith (jacket), Unseen (hat), Rare (glasses)
   (`WORK` in content.ts). Home shows ONE film per series (`lead`) with the series name; clicking it (or "See the series") opens `/work/:slug`, which holds the
   other two (`more`). Do not show all three on the home page and do not name series "Jacket/Hat/Glasses" (owner: stupid). Two KLN films (the hooded figure):
   `klnFront` opens the home page, `klnProfile` closes it (before the CTA). Studio and Contact are text-only. No posters/stills/OG image.

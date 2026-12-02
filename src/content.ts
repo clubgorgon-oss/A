@@ -189,6 +189,13 @@ export const MEDIA = {
   glassesLabel: { video: f('Woman Glasses', 'glasses-black-label.mp4'), skin: 'blade', label: 'Black label', note: 'Subject_04 / Black label' },
   glassesEqual: { video: f('Woman Glasses', 'glasses-no-equal.mp4'), skin: 'mirror', label: 'No equal', note: 'Subject_05 / No equal' },
   glassesNot: { video: f('Woman Glasses', 'glasses-not-for-everyone.mp4'), skin: 'no', label: 'Not for everyone', note: 'Subject_06 / Not for everyone' },
+  processGallery: { video: f('Process', 'gallery.mp4'), skin: 'globe', label: 'The gallery', note: '01 / The gallery' },
+  processPortrait: { video: f('Process', 'portrait-study.mp4'), skin: 'globe', label: 'Portrait study', note: '02 / Portrait study' },
+  processDirection: { video: f('Process', 'brand-direction.mp4'), skin: 'globe', label: 'Brand direction', note: '03 / Brand direction' },
+  processMaterials: { video: f('Process', 'material-study.mp4'), skin: 'globe', label: 'Material study', note: '04 / Material study' },
+  processArchitecture: { video: f('Process', 'architecture.mp4'), skin: 'globe', label: 'Architecture', note: '05 / Architecture' },
+  processDrawing: { video: f('Process', 'architectural-study.mp4'), skin: 'globe', label: 'Architectural study', note: '06 / Architectural study' },
+  processStone: { video: f('Process', 'light-and-stone.mp4'), skin: 'globe', label: 'Light and stone', note: '07 / Light and stone' },
 }
 
 /**
