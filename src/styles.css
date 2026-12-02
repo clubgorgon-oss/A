@@ -1,0 +1,298 @@
+@import 'tailwindcss';
+
+/*
+  Design tokens. Every colour, font, radius, shadow and motion value the site
+  uses is declared here and documented live at /styleguide.
+  Everything rounded is a squircle (see the base layer), so radii run a step
+  larger than a plain border-radius would. True circles opt out with .round.
+*/
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Instrument Serif', 'Times New Roman', serif;
+  --font-display: 'Inter Tight', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  /* KLN Works website palette (Logo, Color Palets/KLN_website_palette.png): black-led, grey for hierarchy, red for emphasis. */
+  --color-paper: #0a0a0a; /* Near Black: page backgrounds */
+  --color-mist: #1b1b1b; /* Charcoal: dark surfaces */
+  --color-line: rgb(77 75 73 / 0.7); /* Graphite: borders */
+  --color-line-strong: #4d4b49;
+  --color-ink: #d9d4cf; /* Ivory Grey: wordmark, primary text */
+  --color-ink-2: #b7b1aa; /* Stone Grey: secondary text */
+  --color-muted: #b7b1aa; /* Stone Grey: secondary text */
+  --color-ash: #8f8882; /* Steel Grey: muted text, labels */
+  --color-bone: #1b1b1b;
+  --color-night: #000000; /* Pure Black: video, immersive sections */
+  --color-night-2: #1b1b1b;
+  --color-night-line: rgb(77 75 73 / 0.8);
+  --color-night-muted: #b7b1aa;
+  --color-concrete: #4d4b49;
+  --color-signal: #fd2918; /* Signal Red: primary brand, key accents */
+  --color-signal-deep: #b10104; /* Deep Red: secondary accent, depth */
+  --color-flare: #b10104;
+  --color-success: #17703a;
+  --color-danger: #b42318;
+
+  --text-2xs: 0.6875rem;
+
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-xl: 34px;
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.06), 0 24px 48px -28px rgb(0 0 0 / 0.35);
+  --shadow-glass: 0 1px 0 rgb(255 255 255 / 0.12) inset, 0 28px 60px -24px rgb(0 0 0 / 0.65);
+  --shadow-float: 0 2px 8px rgb(0 0 0 / 0.1), 0 40px 80px -30px rgb(0 0 0 / 0.5);
+  --shadow-focus: 0 0 0 3px rgb(217 212 207 / 0.28);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 160ms;
+  --duration-base: 320ms;
+  --duration-slow: 700ms;
+  --duration-count: 1400ms;
+  --duration-marquee: 42s;
+
+  --animate-marquee: marquee var(--duration-marquee) linear infinite;
+  --animate-spin-slow: spin 9s linear infinite;
+  --animate-fade-up: fade-up var(--duration-slow) var(--ease-out-soft) both;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+  --animate-draw: draw 1.6s var(--ease-out-soft) both;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to { background-position: 200% 0; }
+  }
+  @keyframes draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    corner-shape: squircle;
+    border-color: var(--color-line);
+  }
+  .round,
+  .round::before,
+  .round::after {
+    corner-shape: round;
+  }
+  html {
+    background: var(--color-paper);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+    letter-spacing: -0.011em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+  }
+  button:not(:disabled),
+  [role='button'] {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--color-signal);
+  }
+  ::selection {
+    background: var(--color-signal);
+    color: var(--color-ink);
+  }
+  img {
+    user-select: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Display type: tight, upper-case grotesk, as on the studio's boards. */
+@utility font-display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  font-feature-settings: 'ss01';
+}
+
+/* Numbers set very large (95%, 70%, 420 m²). */
+@utility font-figure {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* The tracked label used inside { brackets } and on meta rows. */
+@utility label-track {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  @media (width >= 48rem) {
+    padding-inline: 40px;
+  }
+  @media (width >= 80rem) {
+    padding-inline: 64px;
+  }
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility text-pretty {
+  text-wrap: pretty;
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* An underline that grows from the left on hover, used by text links. */
+@utility link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  transition: background-size var(--duration-base) var(--ease-out-soft);
+  &:hover,
+  &:focus-visible,
+  &[data-force='hover'] {
+    background-size: 100% 1px;
+  }
+}
+
+/* Frosted dark panel (project and testimonial cards over photos). */
+@utility glass {
+  background: linear-gradient(160deg, rgb(46 45 44 / 0.72), rgb(10 10 10 / 0.86));
+  backdrop-filter: blur(16px) saturate(1.1);
+  -webkit-backdrop-filter: blur(16px) saturate(1.1);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  box-shadow: var(--shadow-glass);
+  color: #fff;
+}
+
+/* Silver gradient fill for giant type on black. */
+@utility text-silver {
+  background: linear-gradient(180deg, #ffffff 0%, #d4d4d4 38%, #6d6d6d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--color-mist) 0%, #2a2928 50%, var(--color-mist) 100%);
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
+
+.photo-grade {
+  filter: grayscale(1) contrast(1.05);
+}
+
+/* Editorial italic serif used for single words inside display lines. */
+@utility font-serif-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: -0.02em;
+}
+
+/* Hairline-ruled rows used by the work index and expertise lists. */
+.rule-row {
+  border-top: 1px solid currentColor;
+  border-color: color-mix(in srgb, currentColor 22%, transparent);
+}
+
+/* The KLN cursor replaces the pointer from the moment the page loads (html.kln-cursor, fine pointers only).
+   Simple selectors on purpose: this must be cheap. Form fields and data-cursor-skin="none" keep the real pointer. */
+html.kln-cursor,
+html.kln-cursor * {
+  cursor: none !important;
+}
+html.kln-cursor input,
+html.kln-cursor textarea,
+html.kln-cursor select,
+html.kln-cursor [data-cursor-skin='none'],
+html.kln-cursor [data-cursor-skin='none'] * {
+  cursor: auto !important;
+}
+html.kln-cursor [data-cursor-skin='none'] button,
+html.kln-cursor [data-cursor-skin='none'] a {
+  cursor: pointer !important;
+}
+
+/* Film cursors: Identity Withheld slips sideways in steps; Not For Everyone pulses. */
+@keyframes kln-glitch {
+  0%, 86%, 100% { transform: translate(-50%, -50%); clip-path: none; }
+  88% { transform: translate(calc(-50% + 7px), -50%); clip-path: inset(0 0 55% 0); }
+  92% { transform: translate(calc(-50% - 6px), -50%); clip-path: inset(45% 0 0 0); }
+  96% { transform: translate(calc(-50% + 3px), -50%); clip-path: none; }
+}
+.kln-glitch {
+  animation: kln-glitch 1.6s steps(1, end) infinite;
+}
+@keyframes kln-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.12); opacity: 0.7; }
+}
+.kln-pulse {
+  animation: kln-pulse 1.8s ease-in-out infinite;
+}
