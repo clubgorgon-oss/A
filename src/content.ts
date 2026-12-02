@@ -198,7 +198,7 @@ export const MEDIA = {
 export const WORK = {
   eyebrow: 'Selected work',
   title: ['Three series.', 'Nine films.'],
-  body: 'Our own creative, made to show how far a point of view can be pushed. Explore the three series; films are coming soon. The full client portfolio is available on request.',
+  body: 'Our own creative, made to show how far a point of view can be pushed. One film from each series is here; open a series for the rest. The full client portfolio is sent on request.',
   series: [
     {
       slug: 'monolith',
