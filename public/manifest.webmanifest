@@ -1,0 +1,13 @@
+{
+  "name": "KLN Works — Strategic branding and commercial creative",
+  "short_name": "KLN Works",
+  "description": "Strategic branding and commercial creative for real-estate developers and ambitious businesses.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "icons": [
+    { "src": "/brand/favicon.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/brand/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
