@@ -30,7 +30,7 @@ function Panel({ onClose }: { onClose: () => void }) {
       className="on-dark fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-night text-white"
     >
       <div className="container-page flex h-20 shrink-0 items-center justify-between">
-        <Wordmark tone="light" />
+        <Wordmark tone="light" onClick={onClose} />
         <IconButton tone="glass" aria-label="Close menu" onClick={onClose}>
           <X className="size-5" />
         </IconButton>

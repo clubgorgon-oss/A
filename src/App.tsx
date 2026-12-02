@@ -15,15 +15,18 @@ import { Series } from './pages/Series'
 import { Services } from './pages/Services'
 import { Studio } from './pages/Studio'
 
-/** New page: back to the top. Link with a #hash (e.g. /#portfolio): glide to that section once it has rendered. */
+/** Runs inside the incoming page so hash targets exist after the exit animation. */
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
     if (hash) {
-      const t = window.setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120)
-      return () => window.clearTimeout(t)
+      const frame = requestAnimationFrame(() => {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'start' })
+      })
+      return () => cancelAnimationFrame(frame)
     }
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
+    window.scrollTo({ top: 0, behavior: 'instant' })
   }, [pathname, hash])
   return null
 }
@@ -42,6 +45,7 @@ function Pages() {
         className={cx('flex-1', location.pathname !== '/' && 'pt-20')} // the fixed header is 80px; the home hero reserves its own space
         tabIndex={-1}
       >
+        <ScrollToTop />
         <Routes location={location}>
           <Route index element={<Home />} />
           <Route path="expertise" element={<Services />} />
@@ -61,7 +65,6 @@ export function App() {
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
         <ToastProvider>
-          <ScrollToTop />
           <Cursor />
           <a href="#main" className="sr-only z-[100] rounded-full bg-ink px-5 py-2.5 text-paper focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
             Skip to content

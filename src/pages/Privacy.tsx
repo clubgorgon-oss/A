@@ -6,7 +6,7 @@ const SECTIONS = [
   {
     title: 'What this site collects',
     body: [
-      'When you ask for the portfolio we receive the email address you type. When you send the enquiry form we receive what you type into it: your name, company, work email, the project type and timing you choose, your description of the brief and, if you give one, an estimated investment.',
+      'When you request the portfolio or contact us, your email app opens a message addressed to KLN Works. We receive the email address and any information you choose to include when you send it.',
       'The company that hosts the site keeps standard technical logs, such as IP address, browser type and the time of a visit, to keep the site running and secure.',
     ],
   },
@@ -16,7 +16,7 @@ const SECTIONS = [
   },
   {
     title: 'Where it goes',
-    body: ['An enquiry is sent to our inbox by email, through the service that delivers the email for us. The website itself does not keep a copy.'],
+    body: ['Your message is handled by your email provider and ours. The website does not submit an enquiry on your behalf.'],
   },
   {
     title: 'Cookies and tracking',

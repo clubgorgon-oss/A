@@ -16,8 +16,11 @@ export function useFocusTrap(open: boolean, ref: React.RefObject<HTMLElement | n
     if (!open) return
     const previous = document.activeElement as HTMLElement | null
     const el = ref.current
+    const root = document.getElementById('root')
+    const wasInert = root?.inert ?? false
     const first = el?.querySelector<HTMLElement>('[data-autofocus]') ?? el?.querySelector<HTMLElement>(FOCUSABLE)
     ;(first ?? el)?.focus()
+    if (root && el && !root.contains(el)) root.inert = true
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.stopPropagation()
@@ -46,7 +49,8 @@ export function useFocusTrap(open: boolean, ref: React.RefObject<HTMLElement | n
     return () => {
       document.removeEventListener('keydown', onKey)
       document.body.style.overflow = overflow
-      previous?.focus?.()
+      if (root) root.inert = wasInert
+      previous?.focus?.({ preventScroll: true })
     }
   }, [open, ref])
 }

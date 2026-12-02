@@ -56,13 +56,6 @@ export function Footer() {
               {SITE.email}
             </a>
           </li>
-          {SITE.social.map((s) => (
-            <li key={s.label}>
-              <a href={s.href} target="_blank" rel="noreferrer" className="link-underline inline-flex min-h-10 min-w-10 items-center hover:text-white">
-                {s.label}
-              </a>
-            </li>
-          ))}
         </ul>
       </div>
     </footer>

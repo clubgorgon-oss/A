@@ -10,10 +10,6 @@ export const SITE = {
   offices: [
     { city: 'GCC', lines: ['Selected European engagements'], hours: 'From vision to market' },
   ],
-  social: [
-    { label: 'Instagram', href: 'https://instagram.com' },
-    { label: 'LinkedIn', href: 'https://linkedin.com' },
-  ],
 }
 
 // ---------------------------------------------------------------------------
