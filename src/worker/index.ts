@@ -1,6 +1,6 @@
 import { Hono } from 'hono'
 
-import { validateBrief, validatePortfolio, type FieldErrors } from '../shared/validation'
+import { validateBrief, validatePortfolio, type FieldErrors } from '../shared/validation.ts'
 
 // The Worker in front of the static site. The form routes validate input and
 // return a reference; connect them to email, a CRM or a D1 table to keep the

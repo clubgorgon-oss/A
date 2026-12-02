@@ -1,6 +1,6 @@
 // Validation shared by the forms (instant feedback) and the Worker (the
 // authority). Each validator returns a map of field -> message; empty = valid.
-import { BRIEF } from '../content'
+import { BRIEF } from '../content.ts'
 
 export type FieldErrors = Record<string, string>
 

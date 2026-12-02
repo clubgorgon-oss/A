@@ -1,4 +1,4 @@
-import app from '../src/worker/index'
+import app from '../src/worker/index.ts'
 
 export default {
   fetch(request: Request) {
